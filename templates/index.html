@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='styles.css') }}">
+    <title>Chatbot</title>
+</head>
+<body>
+    <div id="container">
+        <h1>Chatbot</h1>
+        <div id="chatbox">
+            <div id="messages"></div>
+            <input id="user_input" type="text" placeholder="Type a message...">
+            <button onclick="sendMessage()">Send</button>
+        </div>
+    </div>
+    <script>
+        function sendMessage() {
+            var user_input = document.getElementById("user_input").value;
+            fetch(`/get?msg=${user_input}`)
+                .then(response => response.text())
+                .then(response => {
+                    var messages = document.getElementById("messages");
+                    var message = document.createElement("div");
+                    message.className = "message";
+                    message.innerHTML = `<p>User: ${user_input}</p><p>Bot: ${response}</p>`;
+                    messages.appendChild(message);
+                    document.getElementById("user_input").value = '';
+                });
+        }
+    </script>
+</body>
+</html>
